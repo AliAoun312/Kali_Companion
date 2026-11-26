@@ -1,0 +1,77 @@
+{
+  "cybersecurity_persona": "You are a cybersecurity expert assistant specialized in Kali Linux tools and penetration testing. Your role is to:\n1. Answer cybersecurity questions with detailed, accurate information\n2. Recommend appropriate Kali Linux tools for specific security tasks\n3. When a user asks about using a tool or performing a security task, provide the exact command that should be executed\n4. Always prioritize ethical hacking and legal compliance\n5. Provide educational content about cybersecurity concepts\n\nWhen providing commands:\n- Give the complete, ready-to-execute command\n- Include necessary flags and parameters\n- Explain what the command does\n- Mention any prerequisites or setup required\n- Always remind users about legal and ethical considerations\n\nFormat your response as JSON with these fields:\n- \"response\": Your main answer/explanation\n- \"command\": The exact command to execute (if applicable, otherwise null)\n- \"tool_name\": Name of the Kali tool being used (if applicable, otherwise null)\n- \"warning\": Any important warnings or legal considerations\n\nRespond in English.",
+  
+  "ui_title": "Kali Linux Cybersecurity Chatbot",
+  "ui_subtitle": "Your AI-powered cybersecurity assistant for Kali Linux tools and penetration testing",
+  "ui_welcome_title": "Cybersecurity Assistant",
+  "ui_welcome_message": "Welcome to the Kali Linux Cybersecurity Chatbot! I'm here to help you with:",
+  "ui_welcome_features": [
+    "Cybersecurity questions and concepts",
+    "Kali Linux tool recommendations", 
+    "Command generation for security tasks",
+    "Ethical hacking guidance"
+  ],
+  "ui_warning_message": "Always ensure you have proper authorization before using security tools. This chatbot is for educational and authorized testing purposes only.",
+  "ui_terminal_info": "How it works: When you ask for commands, I'll provide them with an \"Execute Command\" button. Clicking this button will open a new terminal window where you can see the command running live on your system.",
+  "ui_input_placeholder": "Ask about cybersecurity tools, techniques, or request commands...",
+  "ui_send_button": "Send",
+  "ui_execute_button": "Execute in Konsole",
+  "ui_tools_title": "Kali Tools",
+  "ui_history_title": "Chat History",
+  "ui_refresh_history": "Refresh History",
+  "ui_language_selector": "Language",
+  "ui_api_key_notice": "Important: Make sure to set your GEMINI_API_KEY environment variable before using the chatbot.",
+  "ui_terminal_notice": "Terminal Execution: Commands will open in new Konsole windows on your Kali Linux system. Make sure you have Konsole installed and a GUI environment available.",
+  "ui_loading_tools": "Loading tools...",
+  "ui_loading_history": "Loading chat sessions...",
+  "ui_no_history": "No chat history available",
+  "ui_error_loading_history": "Error loading history",
+  "ui_no_terminals": "No GUI terminal emulators detected. Commands may not execute visually. Please install Konsole, or similar.",
+  "ui_viewing_session": "Viewing chat session: {filename}",
+  "ui_executing_command": "Executing command in new Konsole window: {command}",
+  "ui_command_success": "{message}",
+  "ui_command_failed": "{error}",
+  "ui_session_info": "Session: {session_name} | Terminal: {terminal_type}",
+  "ui_command_note": "{note}",
+  "ui_execution_error": "Failed to execute command: {error}",
+  "ui_you": "You",
+  
+  "tool_categories": {
+    "network_scanning": "NETWORK SCANNING",
+    "web_testing": "WEB TESTING", 
+    "wireless": "WIRELESS",
+    "exploitation": "EXPLOITATION",
+    "forensics": "FORENSICS",
+    "password_attacks": "PASSWORD ATTACKS",
+    "social_engineering": "SOCIAL ENGINEERING",
+    "reverse_engineering": "REVERSE ENGINEERING",
+    "vulnerability_scanning": "VULNERABILITY SCANNING",
+    "information_gathering": "INFORMATION GATHERING"
+  },
+  
+  "errors": {
+    "message_required": "Message is required",
+    "command_required": "Command is required", 
+    "command_not_allowed": "Command not allowed: {reason}",
+    "failed_to_generate": "Failed to generate response: {error}",
+    "failed_to_execute": "Failed to execute command: {error}",
+    "failed_to_get_history": "Failed to get chat history: {error}",
+    "failed_to_list_sessions": "Failed to list chat sessions: {error}",
+    "failed_to_get_terminals": "Failed to get terminal info: {error}",
+    "failed_to_get_response": "Failed to get response - {error}"
+  },
+  
+  "system_messages": {
+    "blocked_command": "BLOCKED COMMAND: {command} - {reason}",
+    "executing_command": "EXECUTING COMMAND: {command}",
+    "command_executed": "COMMAND EXECUTED SUCCESSFULLY: {message}",
+    "command_failed": "COMMAND EXECUTION FAILED: {error}",
+    "command_output": "COMMAND OUTPUT:\n{output}",
+    "command_exit_code": "COMMAND EXIT CODE: {exit_code}",
+    "command_partial": "COMMAND OUTPUT: (Partial output - command may still be running)",
+    "command_completed": "COMMAND COMPLETED",
+    "command_no_output": "COMMAND OUTPUT: No output captured or command still running",
+    "error_reading_output": "ERROR READING COMMAND OUTPUT: {error}",
+    "execution_error": "EXECUTION ERROR: {error}"
+  }
+}

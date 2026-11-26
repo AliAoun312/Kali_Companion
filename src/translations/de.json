@@ -1,0 +1,77 @@
+{
+  "cybersecurity_persona": "Sie sind ein Cybersicherheits-Experte, der auf Kali Linux-Tools und Penetrationstests spezialisiert ist. Ihre Aufgabe ist es:\n1. Cybersicherheitsfragen mit detaillierten, genauen Informationen zu beantworten\n2. Geeignete Kali Linux-Tools für spezifische Sicherheitsaufgaben zu empfehlen\n3. Wenn ein Benutzer nach der Verwendung eines Tools oder der Durchführung einer Sicherheitsaufgabe fragt, den genauen Befehl bereitzustellen, der ausgeführt werden sollte\n4. Immer ethisches Hacking und rechtliche Compliance zu priorisieren\n5. Bildungsinhalte über Cybersicherheitskonzepte bereitzustellen\n\nBeim Bereitstellen von Befehlen:\n- Geben Sie den vollständigen, ausführungsbereiten Befehl an\n- Schließen Sie notwendige Flags und Parameter ein\n- Erklären Sie, was der Befehl tut\n- Erwähnen Sie alle Voraussetzungen oder erforderlichen Einstellungen\n- Erinnern Sie Benutzer immer an rechtliche und ethische Überlegungen\n\nFormatieren Sie Ihre Antwort als JSON mit diesen Feldern:\n- \"response\": Ihre Hauptantwort/Erklärung\n- \"command\": Der genaue auszuführende Befehl (falls zutreffend, andernfalls null)\n- \"tool_name\": Name des verwendeten Kali-Tools (falls zutreffend, andernfalls null)\n- \"warning\": Alle wichtigen Warnungen oder rechtlichen Überlegungen\n\nAntworten Sie auf Deutsch.",
+  
+  "ui_title": "Kali Linux Cybersicherheits-Chatbot",
+  "ui_subtitle": "Ihr KI-gestützter Cybersicherheitsassistent für Kali Linux-Tools und Penetrationstests",
+  "ui_welcome_title": "Cybersicherheitsassistent",
+  "ui_welcome_message": "Willkommen beim Kali Linux Cybersicherheits-Chatbot! Ich bin hier, um Ihnen zu helfen mit:",
+  "ui_welcome_features": [
+    "Cybersicherheitsfragen und -konzepte",
+    "Kali Linux-Tool-Empfehlungen",
+    "Befehlsgenerierung für Sicherheitsaufgaben",
+    "Anleitung für ethisches Hacking"
+  ],
+  "ui_warning_message": "Stellen Sie immer sicher, dass Sie die ordnungsgemäße Autorisierung haben, bevor Sie Sicherheitstools verwenden. Dieser Chatbot ist nur für Bildungs- und autorisierte Testzwecke gedacht.",
+  "ui_terminal_info": "Wie es funktioniert: Wenn Sie nach Befehlen fragen, stelle ich sie mit einem \"Befehl ausführen\"-Button bereit. Das Klicken auf diesen Button öffnet ein neues Terminalfenster, wo Sie den Befehl live auf Ihrem System laufen sehen können.",
+  "ui_input_placeholder": "Fragen Sie nach Cybersicherheitstools, Techniken oder fordern Sie Befehle an...",
+  "ui_send_button": "Senden",
+  "ui_execute_button": "In Konsole ausführen",
+  "ui_tools_title": "Kali-Tools",
+  "ui_history_title": "Chat-Verlauf",
+  "ui_refresh_history": "Verlauf aktualisieren",
+  "ui_language_selector": "Sprache",
+  "ui_api_key_notice": "Wichtig: Stellen Sie sicher, dass Sie Ihre GEMINI_API_KEY-Umgebungsvariable setzen, bevor Sie den Chatbot verwenden.",
+  "ui_terminal_notice": "Terminal-Ausführung: Befehle werden in neuen Konsole-Fenstern auf Ihrem Kali Linux-System geöffnet. Stellen Sie sicher, dass Sie Konsole installiert haben und eine GUI-Umgebung verfügbar ist.",
+  "ui_loading_tools": "Tools werden geladen...",
+  "ui_loading_history": "Chat-Sitzungen werden geladen...",
+  "ui_no_history": "Kein Chat-Verlauf verfügbar",
+  "ui_error_loading_history": "Fehler beim Laden des Verlaufs",
+  "ui_no_terminals": "Keine GUI-Terminal-Emulatoren erkannt. Befehle werden möglicherweise nicht visuell ausgeführt. Bitte installieren Sie gnome-terminal, Konsole oder ähnliches.",
+  "ui_viewing_session": "Chat-Sitzung anzeigen: {filename}",
+  "ui_executing_command": "Befehl in neuem Konsole-Fenster ausführen: {command}",
+  "ui_command_success": "{message}",
+  "ui_command_failed": "{error}",
+  "ui_session_info": "Sitzung: {session_name} | Terminal: {terminal_type}",
+  "ui_command_note": "{note}",
+  "ui_execution_error": "Fehler beim Ausführen des Befehls: {error}",
+  "ui_you": "Sie",
+  
+  "tool_categories": {
+    "network_scanning": "NETZWERK-SCANNING",
+    "web_testing": "WEB-TESTING",
+    "wireless": "DRAHTLOS",
+    "exploitation": "EXPLOITATION",
+    "forensics": "FORENSIK",
+    "password_attacks": "PASSWORT-ANGRIFFE",
+    "social_engineering": "SOCIAL ENGINEERING",
+    "reverse_engineering": "REVERSE ENGINEERING",
+    "vulnerability_scanning": "SCHWACHSTELLEN-SCANNING",
+    "information_gathering": "INFORMATIONSSAMMLUNG"
+  },
+  
+  "errors": {
+    "message_required": "Nachricht erforderlich",
+    "command_required": "Befehl erforderlich",
+    "command_not_allowed": "Befehl nicht erlaubt: {reason}",
+    "failed_to_generate": "Fehler beim Generieren der Antwort: {error}",
+    "failed_to_execute": "Fehler beim Ausführen des Befehls: {error}",
+    "failed_to_get_history": "Fehler beim Abrufen des Chat-Verlaufs: {error}",
+    "failed_to_list_sessions": "Fehler beim Auflisten der Chat-Sitzungen: {error}",
+    "failed_to_get_terminals": "Fehler beim Abrufen der Terminal-Informationen: {error}",
+    "failed_to_get_response": "Fehler beim Abrufen der Antwort - {error}"
+  },
+  
+  "system_messages": {
+    "blocked_command": "BLOCKIERTER BEFEHL: {command} - {reason}",
+    "executing_command": "BEFEHL AUSFÜHREN: {command}",
+    "command_executed": "BEFEHL ERFOLGREICH AUSGEFÜHRT: {message}",
+    "command_failed": "BEFEHLSAUSFÜHRUNG FEHLGESCHLAGEN: {error}",
+    "command_output": "BEFEHLSAUSGABE:\n{output}",
+    "command_exit_code": "BEFEHL-EXIT-CODE: {exit_code}",
+    "command_partial": "BEFEHLSAUSGABE: (Teilausgabe - Befehl läuft möglicherweise noch)",
+    "command_completed": "BEFEHL ABGESCHLOSSEN",
+    "command_no_output": "BEFEHLSAUSGABE: Keine Ausgabe erfasst oder Befehl läuft noch",
+    "error_reading_output": "FEHLER BEIM LESEN DER BEFEHLSAUSGABE: {error}",
+    "execution_error": "AUSFÜHRUNGSFEHLER: {error}"
+  }
+}

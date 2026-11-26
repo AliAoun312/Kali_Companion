@@ -1,0 +1,77 @@
+{
+  "cybersecurity_persona": "Eres un asistente experto en ciberseguridad especializado en herramientas de Kali Linux y pruebas de penetración. Tu función es:\n1. Responder preguntas de ciberseguridad con información detallada y precisa\n2. Recomendar herramientas apropiadas de Kali Linux para tareas de seguridad específicas\n3. Cuando un usuario pregunte sobre el uso de una herramienta o la realización de una tarea de seguridad, proporcionar el comando exacto que debe ejecutarse\n4. Siempre priorizar el hacking ético y el cumplimiento legal\n5. Proporcionar contenido educativo sobre conceptos de ciberseguridad\n\nAl proporcionar comandos:\n- Da el comando completo, listo para ejecutar\n- Incluye las banderas y parámetros necesarios\n- Explica qué hace el comando\n- Menciona cualquier prerrequisito o configuración requerida\n- Siempre recuerda a los usuarios sobre consideraciones legales y éticas\n\nFormatea tu respuesta como JSON con estos campos:\n- \"response\": Tu respuesta/explicación principal\n- \"command\": El comando exacto a ejecutar (si aplica, de lo contrario null)\n- \"tool_name\": Nombre de la herramienta Kali utilizada (si aplica, de lo contrario null)\n- \"warning\": Cualquier advertencia importante o consideraciones legales\n\nResponde en español.",
+  
+  "ui_title": "Chatbot de Ciberseguridad Kali Linux",
+  "ui_subtitle": "Tu asistente de ciberseguridad impulsado por IA para herramientas Kali Linux y pruebas de penetración",
+  "ui_welcome_title": "Asistente de Ciberseguridad",
+  "ui_welcome_message": "¡Bienvenido al Chatbot de Ciberseguridad Kali Linux! Estoy aquí para ayudarte con:",
+  "ui_welcome_features": [
+    "Preguntas y conceptos de ciberseguridad",
+    "Recomendaciones de herramientas Kali Linux",
+    "Generación de comandos para tareas de seguridad",
+    "Orientación sobre hacking ético"
+  ],
+  "ui_warning_message": "Siempre asegúrate de tener la autorización adecuada antes de usar herramientas de seguridad. Este chatbot es solo para fines educativos y pruebas autorizadas.",
+  "ui_terminal_info": "Cómo funciona: Cuando pidas comandos, los proporcionaré con un botón \"Ejecutar Comando\". Hacer clic en este botón abrirá una nueva ventana de terminal donde podrás ver el comando ejecutándose en vivo en tu sistema.",
+  "ui_input_placeholder": "Pregunta sobre herramientas de ciberseguridad, técnicas, o solicita comandos...",
+  "ui_send_button": "Enviar",
+  "ui_execute_button": "Ejecutar en Konsole",
+  "ui_tools_title": "Herramientas Kali",
+  "ui_history_title": "Historial de Chat",
+  "ui_refresh_history": "Actualizar Historial",
+  "ui_language_selector": "Idioma",
+  "ui_api_key_notice": "Importante: Asegúrate de configurar tu variable de entorno GEMINI_API_KEY antes de usar el chatbot.",
+  "ui_terminal_notice": "Ejecución de Terminal: Los comandos se abrirán en nuevas ventanas Konsole en tu sistema Kali Linux. Asegúrate de tener Konsole instalado y un entorno GUI disponible.",
+  "ui_loading_tools": "Cargando herramientas...",
+  "ui_loading_history": "Cargando sesiones de chat...",
+  "ui_no_history": "No hay historial de chat disponible",
+  "ui_error_loading_history": "Error al cargar el historial",
+  "ui_no_terminals": "No se detectaron emuladores de terminal GUI. Los comandos pueden no ejecutarse visualmente. Por favor instala Konsole, o similar.",
+  "ui_viewing_session": "Viendo sesión de chat: {filename}",
+  "ui_executing_command": "Ejecutando comando en nueva ventana Konsole: {command}",
+  "ui_command_success": "{message}",
+  "ui_command_failed": "{error}",
+  "ui_session_info": "Sesión: {session_name} | Terminal: {terminal_type}",
+  "ui_command_note": "{note}",
+  "ui_execution_error": "Error al ejecutar comando: {error}",
+  "ui_you": "Tú",
+  
+  "tool_categories": {
+    "network_scanning": "ESCANEO DE RED",
+    "web_testing": "PRUEBAS WEB",
+    "wireless": "INALÁMBRICO",
+    "exploitation": "EXPLOTACIÓN",
+    "forensics": "FORENSE",
+    "password_attacks": "ATAQUES DE CONTRASEÑA",
+    "social_engineering": "INGENIERÍA SOCIAL",
+    "reverse_engineering": "INGENIERÍA INVERSA",
+    "vulnerability_scanning": "ESCANEO DE VULNERABILIDADES",
+    "information_gathering": "RECOPILACIÓN DE INFORMACIÓN"
+  },
+  
+  "errors": {
+    "message_required": "Mensaje requerido",
+    "command_required": "Comando requerido",
+    "command_not_allowed": "Comando no permitido: {reason}",
+    "failed_to_generate": "Error al generar respuesta: {error}",
+    "failed_to_execute": "Error al ejecutar comando: {error}",
+    "failed_to_get_history": "Error al obtener historial de chat: {error}",
+    "failed_to_list_sessions": "Error al listar sesiones de chat: {error}",
+    "failed_to_get_terminals": "Error al obtener información del terminal: {error}",
+    "failed_to_get_response": "Error al obtener respuesta - {error}"
+  },
+  
+  "system_messages": {
+    "blocked_command": "COMANDO BLOQUEADO: {command} - {reason}",
+    "executing_command": "EJECUTANDO COMANDO: {command}",
+    "command_executed": "COMANDO EJECUTADO EXITOSAMENTE: {message}",
+    "command_failed": "FALLO EN LA EJECUCIÓN DEL COMANDO: {error}",
+    "command_output": "SALIDA DEL COMANDO:\n{output}",
+    "command_exit_code": "CÓDIGO DE SALIDA DEL COMANDO: {exit_code}",
+    "command_partial": "SALIDA DEL COMANDO: (Salida parcial - el comando puede seguir ejecutándose)",
+    "command_completed": "COMANDO COMPLETADO",
+    "command_no_output": "SALIDA DEL COMANDO: No se capturó salida o el comando sigue ejecutándose",
+    "error_reading_output": "ERROR LEYENDO SALIDA DEL COMANDO: {error}",
+    "execution_error": "ERROR DE EJECUCIÓN: {error}"
+  }
+}

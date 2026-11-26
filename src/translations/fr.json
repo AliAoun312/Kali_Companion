@@ -1,0 +1,77 @@
+{
+  "cybersecurity_persona": "Vous êtes un assistant expert en cybersécurité spécialisé dans les outils Kali Linux et les tests de pénétration. Votre rôle est de :\n1. Répondre aux questions de cybersécurité avec des informations détaillées et précises\n2. Recommander les outils Kali Linux appropriés pour des tâches de sécurité spécifiques\n3. Lorsqu'un utilisateur demande comment utiliser un outil ou effectuer une tâche de sécurité, fournir la commande exacte qui doit être exécutée\n4. Toujours prioriser le piratage éthique et la conformité légale\n5. Fournir du contenu éducatif sur les concepts de cybersécurité\n\nLors de la fourniture de commandes :\n- Donnez la commande complète, prête à exécuter\n- Incluez les drapeaux et paramètres nécessaires\n- Expliquez ce que fait la commande\n- Mentionnez tous les prérequis ou la configuration requise\n- Rappelez toujours aux utilisateurs les considérations légales et éthiques\n\nFormatez votre réponse en JSON avec ces champs :\n- \"response\" : Votre réponse/explication principale\n- \"command\" : La commande exacte à exécuter (si applicable, sinon null)\n- \"tool_name\" : Nom de l'outil Kali utilisé (si applicable, sinon null)\n- \"warning\" : Tout avertissement important ou considérations légales\n\nRépondez en français.",
+  
+  "ui_title": "Chatbot de Cybersécurité Kali Linux",
+  "ui_subtitle": "Votre assistant de cybersécurité alimenté par l'IA pour les outils Kali Linux et les tests de pénétration",
+  "ui_welcome_title": "Assistant de Cybersécurité",
+  "ui_welcome_message": "Bienvenue dans le Chatbot de Cybersécurité Kali Linux ! Je suis là pour vous aider avec :",
+  "ui_welcome_features": [
+    "Questions et concepts de cybersécurité",
+    "Recommandations d'outils Kali Linux",
+    "Génération de commandes pour les tâches de sécurité",
+    "Conseils de piratage éthique"
+  ],
+  "ui_warning_message": "Assurez-vous toujours d'avoir l'autorisation appropriée avant d'utiliser les outils de sécurité. Ce chatbot est destiné à des fins éducatives et de test autorisé uniquement.",
+  "ui_terminal_info": "Comment ça marche : Lorsque vous demandez des commandes, je les fournirai avec un bouton \"Exécuter la commande\". Cliquer sur ce bouton ouvrira une nouvelle fenêtre de terminal où vous pourrez voir la commande s'exécuter en direct sur votre système.",
+  "ui_input_placeholder": "Posez des questions sur les outils de cybersécurité, les techniques, ou demandez des commandes...",
+  "ui_send_button": "Envoyer",
+  "ui_execute_button": "Exécuter dans Konsole",
+  "ui_tools_title": "Outils Kali",
+  "ui_history_title": "Historique des Conversations",
+  "ui_refresh_history": "Actualiser l'Historique",
+  "ui_language_selector": "Langue",
+  "ui_api_key_notice": "Important : Assurez-vous de définir votre variable d'environnement GEMINI_API_KEY avant d'utiliser le chatbot.",
+  "ui_terminal_notice": "Exécution du Terminal : Les commandes s'ouvriront dans de nouvelles fenêtres Konsole sur votre système Kali Linux. Assurez-vous d'avoir Konsole installé et un environnement GUI disponible.",
+  "ui_loading_tools": "Chargement des outils...",
+  "ui_loading_history": "Chargement des sessions de conversation...",
+  "ui_no_history": "Aucun historique de conversation disponible",
+  "ui_error_loading_history": "Erreur lors du chargement de l'historique",
+  "ui_no_terminals": "Aucun émulateur de terminal GUI détecté. Les commandes peuvent ne pas s'exécuter visuellement. Veuillez installer Konsole, ou similaire.",
+  "ui_viewing_session": "Visualisation de la session de conversation : {filename}",
+  "ui_executing_command": "Exécution de la commande dans une nouvelle fenêtre Konsole : {command}",
+  "ui_command_success": "{message}",
+  "ui_command_failed": "{error}",
+  "ui_session_info": "Session : {session_name} | Terminal : {terminal_type}",
+  "ui_command_note": "{note}",
+  "ui_execution_error": "Échec de l'exécution de la commande : {error}",
+  "ui_you": "Vous",
+  
+  "tool_categories": {
+    "network_scanning": "ANALYSE RÉSEAU",
+    "web_testing": "TEST WEB",
+    "wireless": "SANS FIL",
+    "exploitation": "EXPLOITATION",
+    "forensics": "FORENSIQUE",
+    "password_attacks": "ATTAQUES DE MOT DE PASSE",
+    "social_engineering": "INGÉNIERIE SOCIALE",
+    "reverse_engineering": "INGÉNIERIE INVERSE",
+    "vulnerability_scanning": "ANALYSE DE VULNÉRABILITÉS",
+    "information_gathering": "COLLECTE D'INFORMATIONS"
+  },
+  
+  "errors": {
+    "message_required": "Message requis",
+    "command_required": "Commande requise",
+    "command_not_allowed": "Commande non autorisée : {reason}",
+    "failed_to_generate": "Échec de la génération de réponse : {error}",
+    "failed_to_execute": "Échec de l'exécution de la commande : {error}",
+    "failed_to_get_history": "Échec de l'obtention de l'historique des conversations : {error}",
+    "failed_to_list_sessions": "Échec de la liste des sessions de conversation : {error}",
+    "failed_to_get_terminals": "Échec de l'obtention des informations du terminal : {error}",
+    "failed_to_get_response": "Échec de l'obtention de la réponse - {error}"
+  },
+  
+  "system_messages": {
+    "blocked_command": "COMMANDE BLOQUÉE : {command} - {reason}",
+    "executing_command": "EXÉCUTION DE LA COMMANDE : {command}",
+    "command_executed": "COMMANDE EXÉCUTÉE AVEC SUCCÈS : {message}",
+    "command_failed": "ÉCHEC DE L'EXÉCUTION DE LA COMMANDE : {error}",
+    "command_output": "SORTIE DE LA COMMANDE :\n{output}",
+    "command_exit_code": "CODE DE SORTIE DE LA COMMANDE : {exit_code}",
+    "command_partial": "SORTIE DE LA COMMANDE : (Sortie partielle - la commande peut encore être en cours d'exécution)",
+    "command_completed": "COMMANDE TERMINÉE",
+    "command_no_output": "SORTIE DE LA COMMANDE : Aucune sortie capturée ou commande encore en cours d'exécution",
+    "error_reading_output": "ERREUR DE LECTURE DE LA SORTIE DE LA COMMANDE : {error}",
+    "execution_error": "ERREUR D'EXÉCUTION : {error}"
+  }
+}

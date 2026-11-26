@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favvicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">KALI-Comapanion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #00ff41;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            color: #000;
+            margin-left: 20%;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            margin-right: 20%;
+        }
+
+        .message.system {
+            background: rgba(255, 165, 0, 0.2);
+            border: 1px solid rgba(255, 165, 0, 0.5);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .command-block {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ff41;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .command-text {
+            color: #00ff41;
+            word-break: break-all;
+        }
+
+        .execute-btn {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .execute-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e0e0;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            color: #000;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sidebar h3 {
+            color: #00ff41;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .tool-category {
+            margin-bottom: 20px;
+        }
+
+        .tool-category h4 {
+            color: #888;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .tool-list {
+            list-style: none;
+        }
+
+        .tool-list li {
+            padding: 5px 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .tool-list li:hover {
+            background: rgba(0, 255, 65, 0.1);
+            transform: translateX(5px);
+        }
+
+        .history-panel {
+            margin-top: 30px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        .terminal-info {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+        .circular-icon {
+            width: 30px;       
+            height: 30px;      
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 255, 65, 0.3);
+            border-radius: 50%;
+            border-top-color: #00ff41;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .warning-text {
+            color: #ff6b6b;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .api-key-notice {
+            background: rgba(255, 165, 0, 0.2);
+            border: 1px solid rgba(255, 165, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .api-key-notice strong {
+            color: #ffa500;
+        }
+
+        .terminal-notice {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .terminal-notice strong {
+            color: #00ff41;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 200px;
+                order: 2;
+            }
+            
+            .main-content {
+                order: 1;
+            }
+            
+            .message.user {
+                margin-left: 10%;
+            }
+            
+            .message.bot {
+                margin-right: 10%;
+            }
+        }
+
+        /* RTL Support */
+        html[dir="rtl"] {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .message.user {
+            margin-right: 20%;
+            margin-left: 0;
+            text-align: left;
+        }
+
+        html[dir="rtl"] .message.bot {
+            margin-left: 20%;
+            margin-right: 0;
+        }
+
+        html[dir="rtl"] .tool-list li:hover {
+            transform: translateX(-5px);
+        }
+
+        html[dir="rtl"] .input-container {
+            direction: ltr;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        html[dir="rtl"] .language-selector {
+            right: auto;
+            left: 20px;
+        }
+
+        .language-dropdown {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-dropdown:hover {
+            border-color: #00ff41;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        .language-dropdown:focus {
+            outline: none;
+            border-color: #00ff41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+
+        /* Auto-detect indicator */
+        .auto-detect-indicator {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* Chat History Popup Modal */
+        .chat-history-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .chat-history-modal-content {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            margin: 2% auto;
+            padding: 0;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 1000px;
+            height: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.2);
+            overflow: hidden;
+        }
+
+        .chat-history-modal-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-history-modal-header h2 {
+            color: #00ff41;
+            margin: 0;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .chat-history-close {
+            color: #e0e0e0;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-history-close:hover,
+        .chat-history-close:focus {
+            color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+            transform: scale(1.1);
+        }
+
+        .chat-history-modal-body {
+            padding: 20px;
+            height: calc(100% - 80px);
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-history-modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-history-modal-body::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .chat-history-modal-body::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 65, 0.3);
+            border-radius: 4px;
+        }
+
+        .chat-history-modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 65, 0.5);
+        }
+
+        .modal-message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .modal-message.user {
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            color: #000;
+            margin-left: 10%;
+            text-align: right;
+        }
+
+        .modal-message.bot {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            margin-right: 10%;
+            color: #e0e0e0;
+        }
+
+        .modal-message.system {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+        }
+        
+        .modal-message.command-output {
+            background: rgba(0, 255, 65, 0.05);
+            border-left: 4px solid #00ff41;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .modal-message.command-output .command-block {
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        
+        .modal-message.command-output pre {
+            background: #0f0f23;
+            color: #e0e0e0;
+            padding: 8px;
+            border-radius: 3px;
+            margin: 5px 0;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .modal-session-header {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-session-footer {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .chat-history-modal-content {
+                width: 95%;
+                height: 95%;
+                margin: 2.5% auto;
+            }
+            
+            .modal-message.user {
+                margin-left: 5%;
+            }
+            
+            .modal-message.bot {
+                margin-right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="language-dropdown" class="language-dropdown" onchange="changeLanguage()">
+            <option value="auto">🌐 Auto-detect</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="de">🇩🇪 Deutsch</option>
+        </select>
+        <div id="auto-detect-indicator" class="auto-detect-indicator" style="display: none;">
+            <span id="detected-language-text">Detected: English</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3 id="tools-title">🛠️ Kali Tools</h3>
+            <div id="tools-list">
+                <!-- Tools will be loaded here -->
+            </div>
+            
+            <div class="history-panel">
+                <h3 id="history-title">📝 Chat History</h3>
+                <div id="history-list">
+                    <p id="loading-history-text" style="color: #888; font-size: 0.9rem;">Loading chat sessions...</p>
+                </div>
+                <button id="refresh-history-btn" onclick="loadChatHistory()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #e0e0e0; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%;">
+                    🔄 Refresh History
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div style="display: flex; align-items: center;align-content: center;gap: 20px;justify-content: center;justify-items: center;vertical-align: bottom ;">
+                    <img src="./logo-clear.png" class="" style="width: 50px;">
+                    <h1 id="main-title"> KALI-Companion</h1>
+                </div>
+                
+                <p id="main-subtitle">Your AI-powered cybersecurity assistant for Kali Linux tools and penetration testing</p>
+            </div>
+
+            <div class="chat-container">
+
+                <div class="terminal-notice">
+                    <strong>🖥️ <span id="terminal-execution-text">Terminal Execution:</span></strong> <span id="terminal-notice-text">Commands will open in new Konsole windows on your Kali Linux system. Make sure you have Konsole installed and a GUI environment available.</span>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        <strong>  <img src="./favvicon.ico" class="circular-icon"> <span id="welcome-title">Cybersecurity Assistant:</span></strong><br>
+                        <span id="welcome-message">Welcome to the Kali Linux Cybersecurity Chatbot! I'm here to help you with:</span>
+                        <ul id="welcome-features" style="margin: 10px 0; padding-left: 20px;">
+                            <li>Cybersecurity questions and concepts</li>
+                            <li>Kali Linux tool recommendations</li>
+                            <li>Command generation for security tasks</li>
+                            <li>Ethical hacking guidance</li>
+                        </ul>
+                        <div class="warning-text">
+                            ⚠️ <span id="warning-message">Always ensure you have proper authorization before using security tools. This chatbot is for educational and authorized testing purposes only.</span>
+                        </div>
+                        <div class="terminal-info">
+                            💡 <strong><span id="how-it-works-text">How it works:</span></strong> <span id="terminal-info-text">When you ask for commands, I'll provide them with an "Execute Command" button. Clicking this button will open a new terminal window where you can see the command running live on your system.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Ask about cybersecurity tools, techniques, or request commands..." onkeypress="handleKeyPress(event)">
+                    <button id="send-btn" class="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat History Modal -->
+    <div id="chatHistoryModal" class="chat-history-modal">
+        <div class="chat-history-modal-content">
+            <div class="chat-history-modal-header">
+                <h2 id="modal-title">📖 Chat Session</h2>
+                <button class="chat-history-close" onclick="closeChatHistoryModal()">&times;</button>
+            </div>
+            <div class="chat-history-modal-body" id="chatHistoryModalBody">
+                <!-- Chat history content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLoading = false;
+        let currentLanguage = 'auto';
+        let detectedLanguage = 'en';
+        let translations = {};
+        let supportedLanguages = {};
+
+        // Load Kali tools and chat history on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSupportedLanguages();
+            loadUserLanguagePreference();
+            loadKaliTools();
+            loadChatHistory();
+            checkAvailableTerminals();
+        });
+
+        async function loadSupportedLanguages() {
+            try {
+                const response = await fetch('/api/languages');
+                const data = await response.json();
+                supportedLanguages = data.languages;
+                
+                // Update language dropdown
+                const dropdown = document.getElementById('language-dropdown');
+                // Clear existing options except auto-detect
+                while (dropdown.children.length > 1) {
+                    dropdown.removeChild(dropdown.lastChild);
+                }
+                
+                // Add language options
+                for (const [code, name] of Object.entries(supportedLanguages)) {
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = `${getFlagEmoji(code)} ${name}`;
+                    dropdown.appendChild(option);
+                }
+                
+            } catch (error) {
+                console.error('Failed to load supported languages:', error);
+            }
+        }
+
+        function getFlagEmoji(languageCode) {
+            const flags = {
+                'en': '🇺🇸',
+                'ar': '🇸🇦',
+                'fr': '🇫🇷',
+                'es': '🇪🇸',
+                'de': '🇩🇪'
+            };
+            return flags[languageCode] || '🌐';
+        }
+
+        function loadUserLanguagePreference() {
+            const savedLanguage = localStorage.getItem('chatbot-language');
+            if (savedLanguage) {
+                currentLanguage = savedLanguage;
+                document.getElementById('language-dropdown').value = currentLanguage;
+                if (currentLanguage !== 'auto') {
+                    loadTranslations(currentLanguage);
+                }
+            }
+        }
+
+        async function loadTranslations(languageCode) {
+            try {
+                // For now, we'll use the backend translations through API calls
+                // In a more advanced implementation, we could load translation files directly
+                translations[languageCode] = true; // Mark as loaded
+                updateUILanguage(languageCode);
+            } catch (error) {
+                console.error('Failed to load translations:', error);
+            }
+        }
+
+        function updateUILanguage(languageCode) {
+            // Update HTML direction for RTL languages
+            const html = document.documentElement;
+            if (languageCode === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', languageCode);
+            }
+
+            // Update UI text based on language
+            updateUIText(languageCode);
+        }
+
+        function updateUIText(languageCode) {
+            const uiTexts = {
+                'en': {
+                    'page-title': 'Kali Linux Cybersecurity Chatbot',
+                    'main-title': '🔒 Kali Linux Cybersecurity Chatbot',
+                    'main-subtitle': 'Your AI-powered cybersecurity assistant for Kali Linux tools and penetration testing',
+                    'tools-title': '🛠️ Kali Tools',
+                    'history-title': '📝 Chat History',
+                    'refresh-history-btn': '🔄 Refresh History',
+                    'welcome-title': 'Cybersecurity Assistant',
+                    'welcome-message': 'Welcome to the Kali Linux Cybersecurity Chatbot! I\'m here to help you with:',
+                    'warning-message': 'Always ensure you have proper authorization before using security tools. This chatbot is for educational and authorized testing purposes only.',
+                    'how-it-works-text': 'How it works:',
+                    'terminal-info-text': 'When you ask for commands, I\'ll provide them with an "Execute Command" button. Clicking this button will open a new terminal window where you can see the command running live on your system.',
+                    'important-text': 'Important:',
+                    'api-key-notice-text': 'Make sure to set your GEMINI_API_KEY environment variable before using the chatbot.',
+                    'terminal-execution-text': 'Terminal Execution:',
+                    'terminal-notice-text': 'Commands will open in new Konsole windows on your Kali Linux system. Make sure you have Konsole installed and a GUI environment available.',
+                    'chat-input-placeholder': 'Ask about cybersecurity tools, techniques, or request commands...',
+                    'send-btn': 'Send',
+                    'loading-history-text': 'Loading chat sessions...'
+                },
+                'ar': {
+                    'page-title': 'روبوت الدردشة للأمن السيبراني Kali Linux',
+                    'main-title': '🔒 روبوت الدردشة للأمن السيبراني Kali Linux',
+                    'main-subtitle': 'مساعدك المدعوم بالذكاء الاصطناعي لأدوات Kali Linux واختبار الاختراق',
+                    'tools-title': '🛠️ أدوات Kali',
+                    'history-title': '📝 سجل المحادثة',
+                    'refresh-history-btn': '🔄 تحديث السجل',
+                    'welcome-title': 'مساعد الأمن السيبراني',
+                    'welcome-message': 'مرحباً بك في روبوت الدردشة للأمن السيبراني Kali Linux! أنا هنا لمساعدتك في:',
+                    'warning-message': 'تأكد دائماً من حصولك على التفويض المناسب قبل استخدام أدوات الأمان. هذا الروبوت مخصص للأغراض التعليمية والاختبار المصرح به فقط.',
+                    'how-it-works-text': 'كيف يعمل:',
+                    'terminal-info-text': 'عندما تطلب أوامر، سأقدمها مع زر "تنفيذ الأمر". النقر على هذا الزر سيفتح نافذة طرفية جديدة حيث يمكنك رؤية الأمر يعمل مباشرة على نظامك.',
+                    'important-text': 'مهم:',
+                    'api-key-notice-text': 'تأكد من تعيين متغير البيئة GEMINI_API_KEY قبل استخدام الروبوت.',
+                    'terminal-execution-text': 'تنفيذ الطرفية:',
+                    'terminal-notice-text': 'ستفتح الأوامر في نوافذ Konsole جديدة على نظام Kali Linux الخاص بك. تأكد من تثبيت Konsole وتوفر بيئة واجهة المستخدم الرسومية.',
+                    'chat-input-placeholder': 'اسأل عن أدوات الأمن السيبراني أو التقنيات أو اطلب أوامر...',
+                    'send-btn': 'إرسال',
+                    'loading-history-text': 'جاري تحميل جلسات المحادثة...'
+                },
+                'fr': {
+                    'page-title': 'Chatbot de Cybersécurité Kali Linux',
+                    'main-title': '🔒 Chatbot de Cybersécurité Kali Linux',
+                    'main-subtitle': 'Votre assistant de cybersécurité alimenté par l\'IA pour les outils Kali Linux et les tests de pénétration',
+                    'tools-title': '🛠️ Outils Kali',
+                    'history-title': '📝 Historique des Conversations',
+                    'refresh-history-btn': '🔄 Actualiser l\'Historique',
+                    'welcome-title': 'Assistant de Cybersécurité',
+                    'welcome-message': 'Bienvenue dans le Chatbot de Cybersécurité Kali Linux ! Je suis là pour vous aider avec :',
+                    'warning-message': 'Assurez-vous toujours d\'avoir l\'autorisation appropriée avant d\'utiliser les outils de sécurité. Ce chatbot est destiné à des fins éducatives et de test autorisé uniquement.',
+                    'how-it-works-text': 'Comment ça marche :',
+                    'terminal-info-text': 'Lorsque vous demandez des commandes, je les fournirai avec un bouton "Exécuter la commande". Cliquer sur ce bouton ouvrira une nouvelle fenêtre de terminal où vous pourrez voir la commande s\'exécuter en direct sur votre système.',
+                    'important-text': 'Important :',
+                    'api-key-notice-text': 'Assurez-vous de définir votre variable d\'environnement GEMINI_API_KEY avant d\'utiliser le chatbot.',
+                    'terminal-execution-text': 'Exécution du Terminal :',
+                    'terminal-notice-text': 'Les commandes s\'ouvriront dans de nouvelles fenêtres Konsole sur votre système Kali Linux. Assurez-vous d\'avoir Konsole installé et un environnement GUI disponible.',
+                    'chat-input-placeholder': 'Posez des questions sur les outils de cybersécurité, les techniques, ou demandez des commandes...',
+                    'send-btn': 'Envoyer',
+                    'loading-history-text': 'Chargement des sessions de conversation...'
+                },
+                'es': {
+                    'page-title': 'Chatbot de Ciberseguridad Kali Linux',
+                    'main-title': '🔒 Chatbot de Ciberseguridad Kali Linux',
+                    'main-subtitle': 'Tu asistente de ciberseguridad impulsado por IA para herramientas Kali Linux y pruebas de penetración',
+                    'tools-title': '🛠️ Herramientas Kali',
+                    'history-title': '📝 Historial de Chat',
+                    'refresh-history-btn': '🔄 Actualizar Historial',
+                    'welcome-title': 'Asistente de Ciberseguridad',
+                    'welcome-message': '¡Bienvenido al Chatbot de Ciberseguridad Kali Linux! Estoy aquí para ayudarte con:',
+                    'warning-message': 'Siempre asegúrate de tener la autorización adecuada antes de usar herramientas de seguridad. Este chatbot es solo para fines educativos y pruebas autorizadas.',
+                    'how-it-works-text': 'Cómo funciona:',
+                    'terminal-info-text': 'Cuando pidas comandos, los proporcionaré con un botón "Ejecutar Comando". Hacer clic en este botón abrirá una nueva ventana de terminal donde podrás ver el comando ejecutándose en vivo en tu sistema.',
+                    'important-text': 'Importante:',
+                    'api-key-notice-text': 'Asegúrate de configurar tu variable de entorno GEMINI_API_KEY antes de usar el chatbot.',
+                    'terminal-execution-text': 'Ejecución de Terminal:',
+                    'terminal-notice-text': 'Los comandos se abrirán en nuevas ventanas Konsole en tu sistema Kali Linux. Asegúrate de tener Konsole instalado y un entorno GUI disponible.',
+                    'chat-input-placeholder': 'Pregunta sobre herramientas de ciberseguridad, técnicas, o solicita comandos...',
+                    'send-btn': 'Enviar',
+                    'loading-history-text': 'Cargando sesiones de chat...'
+                },
+                'de': {
+                    'page-title': 'Kali Linux Cybersicherheits-Chatbot',
+                    'main-title': '🔒 Kali Linux Cybersicherheits-Chatbot',
+                    'main-subtitle': 'Ihr KI-gestützter Cybersicherheitsassistent für Kali Linux-Tools und Penetrationstests',
+                    'tools-title': '🛠️ Kali-Tools',
+                    'history-title': '📝 Chat-Verlauf',
+                    'refresh-history-btn': '🔄 Verlauf aktualisieren',
+                    'welcome-title': 'Cybersicherheitsassistent',
+                    'welcome-message': 'Willkommen beim Kali Linux Cybersicherheits-Chatbot! Ich bin hier, um Ihnen zu helfen mit:',
+                    'warning-message': 'Stellen Sie immer sicher, dass Sie die ordnungsgemäße Autorisierung haben, bevor Sie Sicherheitstools verwenden. Dieser Chatbot ist nur für Bildungs- und autorisierte Testzwecke gedacht.',
+                    'how-it-works-text': 'Wie es funktioniert:',
+                    'terminal-info-text': 'Wenn Sie nach Befehlen fragen, stelle ich sie mit einem "Befehl ausführen"-Button bereit. Das Klicken auf diesen Button öffnet ein neues Terminalfenster, wo Sie den Befehl live auf Ihrem System laufen sehen können.',
+                    'important-text': 'Wichtig:',
+                    'api-key-notice-text': 'Stellen Sie sicher, dass Sie Ihre GEMINI_API_KEY-Umgebungsvariable setzen, bevor Sie den Chatbot verwenden.',
+                    'terminal-execution-text': 'Terminal-Ausführung:',
+                    'terminal-notice-text': 'Befehle werden in neuen Konsole-Fenstern auf Ihrem Kali Linux-System geöffnet. Stellen Sie sicher, dass Sie Konsole installiert haben und eine GUI-Umgebung verfügbar ist.',
+                    'chat-input-placeholder': 'Fragen Sie nach Cybersicherheitstools, Techniken oder fordern Sie Befehle an...',
+                    'send-btn': 'Senden',
+                    'loading-history-text': 'Chat-Sitzungen werden geladen...'
+                }
+            };
+
+            const texts = uiTexts[languageCode] || uiTexts['en'];
+            
+            // Update all UI elements
+            for (const [elementId, text] of Object.entries(texts)) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (elementId === 'chat-input-placeholder') {
+                        element.placeholder = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            }
+
+            // Update welcome features list
+            const welcomeFeatures = document.getElementById('welcome-features');
+            if (welcomeFeatures && languageCode !== 'en') {
+                const features = {
+                    'ar': [
+                        'أسئلة ومفاهيم الأمن السيبراني',
+                        'توصيات أدوات Kali Linux',
+                        'إنشاء أوامر لمهام الأمان',
+                        'إرشادات القرصنة الأخلاقية'
+                    ],
+                    'fr': [
+                        'Questions et concepts de cybersécurité',
+                        'Recommandations d\'outils Kali Linux',
+                        'Génération de commandes pour les tâches de sécurité',
+                        'Conseils de piratage éthique'
+                    ],
+                    'es': [
+                        'Preguntas y conceptos de ciberseguridad',
+                        'Recomendaciones de herramientas Kali Linux',
+                        'Generación de comandos para tareas de seguridad',
+                        'Orientación sobre hacking ético'
+                    ],
+                    'de': [
+                        'Cybersicherheitsfragen und -konzepte',
+                        'Kali Linux-Tool-Empfehlungen',
+                        'Befehlsgenerierung für Sicherheitsaufgaben',
+                        'Anleitung für ethisches Hacking'
+                    ]
+                };
+
+                const featureList = features[languageCode];
+                if (featureList) {
+                    welcomeFeatures.innerHTML = '';
+                    featureList.forEach(feature => {
+                        const li = document.createElement('li');
+                        li.textContent = feature;
+                        welcomeFeatures.appendChild(li);
+                    });
+                }
+            }
+        }
+
+        function changeLanguage() {
+            const dropdown = document.getElementById('language-dropdown');
+            const selectedLanguage = dropdown.value;
+            
+            currentLanguage = selectedLanguage;
+            localStorage.setItem('chatbot-language', selectedLanguage);
+            
+            const indicator = document.getElementById('auto-detect-indicator');
+            const detectedText = document.getElementById('detected-language-text');
+            
+            if (selectedLanguage === 'auto') {
+                indicator.style.display = 'block';
+                detectedText.textContent = `Detected: ${supportedLanguages[detectedLanguage] || 'English'}`;
+                updateUILanguage(detectedLanguage);
+            } else {
+                indicator.style.display = 'none';
+                updateUILanguage(selectedLanguage);
+                loadTranslations(selectedLanguage);
+            }
+        }
+
+        function detectLanguageFromMessage(message) {
+            // Simple language detection - in a real app you might use a more sophisticated method
+            const arabicPattern = /[\u0600-\u06FF]/;
+            const frenchWords = /\b(le|la|les|de|du|des|et|est|une|un|pour|avec|sur)\b/i;
+            const spanishWords = /\b(el|la|los|las|de|del|y|es|una|un|para|con|en)\b/i;
+            const germanWords = /\b(der|die|das|und|ist|ein|eine|für|mit|auf|von|zu)\b/i;
+            
+            if (arabicPattern.test(message)) {
+                return 'ar';
+            } else if (frenchWords.test(message)) {
+                return 'fr';
+            } else if (spanishWords.test(message)) {
+                return 'es';
+            } else if (germanWords.test(message)) {
+                return 'de';
+            }
+            
+            return 'en';
+        }
+
+        async function loadKaliTools() {
+            try {
+                const language = currentLanguage === 'auto' ? detectedLanguage : currentLanguage;
+                const response = await fetch(`/api/tools?language=${language}`);
+                const tools = await response.json();
+                
+                const toolsList = document.getElementById('tools-list');
+                toolsList.innerHTML = '';
+                
+                for (const [category, toolArray] of Object.entries(tools)) {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'tool-category';
+                    
+                    const categoryTitle = document.createElement('h4');
+                    categoryTitle.textContent = category;
+                    categoryDiv.appendChild(categoryTitle);
+                    
+                    const toolList = document.createElement('ul');
+                    toolList.className = 'tool-list';
+                    
+                    toolArray.forEach(tool => {
+                        const li = document.createElement('li');
+                        li.textContent = tool;
+                        li.onclick = () => askAboutTool(tool);
+                        toolList.appendChild(li);
+                    });
+                    
+                    categoryDiv.appendChild(toolList);
+                    toolsList.appendChild(categoryDiv);
+                }
+            } catch (error) {
+                console.error('Failed to load tools:', error);
+            }
+        }
+
+        async function loadChatHistory() {
+            try {
+                const language = currentLanguage === 'auto' ? detectedLanguage : currentLanguage;
+                const response = await fetch(`/api/history/sessions?language=${language}`);
+                const data = await response.json();
+                
+                const historyList = document.getElementById('history-list');
+                
+                if (data.sessions && data.sessions.length > 0) {
+                    historyList.innerHTML = '';
+                    data.sessions.forEach(session => {
+                        const historyDiv = document.createElement('div');
+                        historyDiv.className = 'history-item';
+                        historyDiv.innerHTML = `
+                            <strong>${session.filename}</strong><br>
+                            <small>Messages: ${session.message_count || 'N/A'}</small><br>
+                            <small>Time: ${session.start_time || 'Unknown'}</small>
+                        `;
+                        historyDiv.onclick = () => viewChatSession(session.filename);
+                        historyList.appendChild(historyDiv);
+                    });
+                } else {
+                    const noHistoryText = getLocalizedText('no_history', language);
+                    historyList.innerHTML = `<p style="color: #888; font-size: 0.9rem;">${noHistoryText}</p>`;
+                }
+                
+            } catch (error) {
+                console.error('Failed to load chat history:', error);
+                const language = currentLanguage === 'auto' ? detectedLanguage : currentLanguage;
+                const errorText = getLocalizedText('error_loading_history', language);
+                document.getElementById('history-list').innerHTML = `<p style="color: #ff6b6b; font-size: 0.9rem;">${errorText}</p>`;
+            }
+        }
+
+        async function checkAvailableTerminals() {
+            try {
+                const language = currentLanguage === 'auto' ? detectedLanguage : currentLanguage;
+                const response = await fetch(`/api/terminals?language=${language}`);
+                const data = await response.json();
+                
+                if (data.terminals && Object.keys(data.terminals).length > 0) {
+                    console.log('Available terminals:', data.terminals);
+                } else {
+                    const noTerminalsText = getLocalizedText('no_terminals', language);
+                    addMessage(`⚠️ ${noTerminalsText}`, 'system');
+                }
+                
+            } catch (error) {
+                console.error('Failed to check terminals:', error);
+            }
+        }
+
+        function getLocalizedText(key, language) {
+            const texts = {
+                'no_history': {
+                    'en': 'No chat history available',
+                    'ar': 'لا يوجد سجل محادثة متاح',
+                    'fr': 'Aucun historique de conversation disponible',
+                    'es': 'No hay historial de chat disponible',
+                    'de': 'Kein Chat-Verlauf verfügbar'
+                },
+                'error_loading_history': {
+                    'en': 'Error loading history',
+                    'ar': 'خطأ في تحميل السجل',
+                    'fr': 'Erreur lors du chargement de l\'historique',
+                    'es': 'Error al cargar el historial',
+                    'de': 'Fehler beim Laden des Verlaufs'
+                },
+                'no_terminals': {
+                    'en': 'No GUI terminal emulators detected. Commands may not execute visually. Please install konsole or similar.',
+                    'ar': 'لم يتم اكتشاف محاكيات طرفية رسومية. قد لا تنفذ الأوامر بصرياً. يرجى تثبيت   konsole أو ما شابه.',
+                    'fr': 'Aucun émulateur de terminal GUI détecté. Les commandes peuvent ne pas s\'exécuter visuellement. Veuillez installer konsole, ou similaire.',
+                    'es': 'No se detectaron emuladores de terminal GUI. Los comandos pueden no ejecutarse visualmente. Por favor instala konsole o similar.',
+                    'de': 'Keine GUI-Terminal-Emulatoren erkannt. Befehle werden möglicherweise nicht visuell ausgeführt. Bitte installieren Sie konsole oder ähnliches.'
+                },
+                'send_btn': {
+                    'en': 'Send',
+                    'ar': 'إرسال',
+                    'fr': 'Envoyer',
+                    'es': 'Enviar',
+                    'de': 'Senden'
+                },
+                'assistant_title': {
+                    'en': 'Cybersecurity Assistant',
+                    'ar': 'مساعد الأمن السيبراني',
+                    'fr': 'Assistant de Cybersécurité',
+                    'es': 'Asistente de Ciberseguridad',
+                    'de': 'Cybersicherheitsassistent'
+                },
+                'execute_btn': {
+                    'en': 'Execute in Konsole',
+                    'ar': 'تنفيذ في Konsole',
+                    'fr': 'Exécuter dans Konsole',
+                    'es': 'Ejecutar en Konsole',
+                    'de': 'In Konsole ausführen'
+                },
+                'executing_command': {
+                    'en': 'Executing command in new Konsole window',
+                    'ar': 'تنفيذ الأمر في نافذة Konsole جديدة',
+                    'fr': 'Exécution de la commande dans une nouvelle fenêtre Konsole',
+                    'es': 'Ejecutando comando en nueva ventana Konsole',
+                    'de': 'Befehl in neuem Konsole-Fenster ausführen'
+                },
+                'execution_error': {
+                    'en': 'Failed to execute command',
+                    'ar': 'فشل في تنفيذ الأمر',
+                    'fr': 'Échec de l\'exécution de la commande',
+                    'es': 'Error al ejecutar comando',
+                    'de': 'Fehler beim Ausführen des Befehls'
+                }
+            };
+            
+            return texts[key] && texts[key][language] ? texts[key][language] : texts[key]['en'];
+        }
+
+        function askAboutTool(tool) {
+            const input = document.getElementById('chat-input');
+            input.value = `How do I use ${tool} for cybersecurity testing? Please provide the command.`;
+            sendMessage();
+        }
+
+        async function viewChatSession(filename) {
+            try {
+                const language = currentLanguage === 'auto' ? detectedLanguage : currentLanguage;
+                
+                // Show loading in modal
+                openChatHistoryModal();
+                const modalBody = document.getElementById('chatHistoryModalBody');
+                modalBody.innerHTML = '<div style="text-align: center; padding: 50px;"><div class="loading"></div><br>Loading chat session...</div>';
+                
+                const response = await fetch(`/api/history/session/${encodeURIComponent(filename)}?language=${language}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    modalBody.innerHTML = `<div style="text-align: center; padding: 50px; color: #ff6b6b;">❌ Error loading session: ${data.error}</div>`;
+                    return;
+                }
+                
+                if (data.success && data.messages) {
+                    displayChatSessionInModal(data);
+                } else {
+                    modalBody.innerHTML = `<div style="text-align: center; padding: 50px; color: #ff6b6b;">❌ No messages found in session: ${filename}</div>`;
+                }
+                
+            } catch (error) {
+                const modalBody = document.getElementById('chatHistoryModalBody');
+                modalBody.innerHTML = `<div style="text-align: center; padding: 50px; color: #ff6b6b;">❌ Failed to load chat session: ${error.message}</div>`;
+            }
+        }
+
+        function openChatHistoryModal() {
+            const modal = document.getElementById('chatHistoryModal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeChatHistoryModal() {
+            const modal = document.getElementById('chatHistoryModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore background scrolling
+            
+            // Clear modal content
+            const modalBody = document.getElementById('chatHistoryModalBody');
+            modalBody.innerHTML = '';
+        }
+
+        function displayChatSessionInModal(sessionData) {
+            const modalBody = document.getElementById('chatHistoryModalBody');
+            const modalTitle = document.getElementById('modal-title');
+            
+            // Update modal title
+            modalTitle.textContent = `📖 ${sessionData.filename}`;
+            
+            // Clear previous content
+            modalBody.innerHTML = '';
+            
+            // Add session header
+            const sessionHeader = document.createElement('div');
+            sessionHeader.className = 'modal-session-header';
+            sessionHeader.innerHTML = `
+                <strong>📁 Chat Session: ${sessionData.filename}</strong><br>
+                <small>Total Messages: ${sessionData.total_messages}</small>
+            `;
+            modalBody.appendChild(sessionHeader);
+            
+            // Display each message
+            sessionData.messages.forEach(message => {
+                const messageDiv = document.createElement('div');
+                let messageClass = 'bot'; // default
+                let messageIcon = '🤖';
+                let messageTitle = 'Assistant';
+                
+                // Determine message type and styling
+                if (message.type === 'USER') {
+                    messageClass = 'user';
+                    messageIcon = '👤';
+                    messageTitle = 'You';
+                } else if (message.type === 'SYSTEM') {
+                    messageClass = 'system';
+                    messageIcon = '⚙️';
+                    messageTitle = 'System';
+                } else if (message.type === 'ASSISTANT') {
+                    messageClass = 'bot';
+                    messageIcon = '🤖';
+                    messageTitle = 'Assistant';
+                } else if (message.type === 'COMMAND_OUTPUT') {
+                    messageClass = 'command-output';
+                    messageIcon = '💻';
+                    messageTitle = 'Command Output';
+                }
+                
+                messageDiv.className = `modal-message ${messageClass}`;
+                
+                // Format message content based on type
+                let messageHTML = `
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <strong>${messageIcon} ${messageTitle}:</strong>
+                        <small style="margin-left: auto; opacity: 0.7;">${message.timestamp}</small>
+                    </div>
+                `;
+                
+                if (message.type === 'COMMAND_OUTPUT') {
+                    // Special formatting for command output messages
+                    messageHTML += `
+                        <div class="command-block" style="background: #1a1a2e; border: 1px solid #333; border-radius: 5px; padding: 10px; margin: 5px 0;">
+                            <div style="color: #00ff41; font-family: monospace; margin-bottom: 5px;">
+                                <strong>$ ${message.command || 'Unknown command'}</strong>
+                            </div>
+                    `;
+                    
+                    if (message.output && message.output.trim()) {
+                        messageHTML += `
+                            <pre style="background: #0f0f23; color: #e0e0e0; padding: 8px; border-radius: 3px; margin: 5px 0; white-space: pre-wrap; font-family: monospace; font-size: 0.9em;">${message.output}</pre>
+                        `;
+                    }
+                    
+                    if (message.exit_code !== null && message.exit_code !== undefined) {
+                        const exitColor = message.exit_code === '0' ? '#00ff41' : '#ff6b6b';
+                        messageHTML += `
+                            <div style="color: ${exitColor}; font-family: monospace; font-size: 0.8em; margin-top: 5px;">
+                                Exit code: ${message.exit_code}
+                            </div>
+                        `;
+                    }
+                    
+                    messageHTML += `</div>`;
+                } else {
+                    // Regular message formatting
+                    let formattedContent = formatResponse(message.content);
+                    messageHTML += formattedContent;
+                }
+                
+                // Add command if present
+                if (message.command) {
+                    messageHTML += `
+                        <div class="command-block" style="margin-top: 10px;">
+                            <div class="command-text">${message.command}</div>
+                            ${message.tool ? `<small style="color: #888;">Tool: ${message.tool}</small>` : ''}
+                        </div>
+                    `;
+                }
+                
+                messageDiv.innerHTML = messageHTML;
+                modalBody.appendChild(messageDiv);
+            });
+            
+            // Add session footer
+            const sessionFooter = document.createElement('div');
+            sessionFooter.className = 'modal-session-footer';
+            sessionFooter.innerHTML = `📄 End of session: ${sessionData.filename}`;
+            modalBody.appendChild(sessionFooter);
+            
+            // Scroll to top of modal
+            modalBody.scrollTop = 0;
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('chatHistoryModal');
+            if (event.target === modal) {
+                closeChatHistoryModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('chatHistoryModal');
+                if (modal.style.display === 'block') {
+                    closeChatHistoryModal();
+                }
+            }
+        });
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !isLoading) {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            if (isLoading) return;
+            
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Detect language if auto-detect is enabled
+            let messageLanguage = currentLanguage;
+            if (currentLanguage === 'auto') {
+                detectedLanguage = detectLanguageFromMessage(message);
+                messageLanguage = detectedLanguage;
+                
+                // Update auto-detect indicator
+                const indicator = document.getElementById('auto-detect-indicator');
+                const detectedText = document.getElementById('detected-language-text');
+                indicator.style.display = 'block';
+                detectedText.textContent = `Detected: ${supportedLanguages[detectedLanguage] || 'English'}`;
+                
+                // Update UI language if it changed
+                updateUILanguage(detectedLanguage);
+            }
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Hide terminal notice after first message
+            const terminalNotice = document.querySelector('.terminal-notice');
+            if (terminalNotice) {
+                terminalNotice.style.display = 'none';
+            }
+            
+            // Show loading
+            isLoading = true;
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<div class="loading"></div>';
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        language: messageLanguage
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    // Check if we have a response field (for API key configuration messages)
+                    if (data.response) {
+                        addBotResponse(data);
+                    } else {
+                        addMessage(`Error: ${data.error}`, 'system');
+                    }
+                } else {
+                    addBotResponse(data);
+                }
+                
+            } catch (error) {
+                addMessage(`Error: Failed to get response - ${error.message}`, 'system');
+            } finally {
+                isLoading = false;
+                sendBtn.disabled = false;
+                const sendBtnText = getLocalizedText('send_btn', messageLanguage) || 'Send';
+                sendBtn.innerHTML = sendBtnText;
+            }
+        }
+
+        function addMessage(content, type) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            if (type === 'user') {
+                messageDiv.innerHTML = `<strong>👤 You:</strong><br>${content}`;
+            } else if (type === 'system') {
+                messageDiv.innerHTML = content;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addBotResponse(data) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            
+            // Format the response text
+            let formattedResponse = formatResponse(data.response);
+            
+            const responseLanguage = data.language || detectedLanguage;
+            const assistantTitle = getLocalizedText('assistant_title', responseLanguage) || 'Cybersecurity Assistant';
+            
+            let content = `<strong>🤖 ${assistantTitle}:</strong><br>${formattedResponse}`;
+            
+            if (data.command) {
+                const executeText = getLocalizedText('execute_btn', responseLanguage) || 'Execute in Konsole';
+                content += `
+                    <div class="command-block">
+                        <div class="command-text">${data.command}</div>
+                        <button class="execute-btn" onclick="executeCommand(\'${data.command.replace(/\'/g, "\\\'")}\', '${responseLanguage}')">
+                            🚀 ${executeText}
+                        </button>
+                    </div>
+                `;
+            }
+            
+            if (data.warning) {
+                content += `<div class="warning-text">⚠️ ${data.warning}</div>`;
+            }
+            
+            messageDiv.innerHTML = content;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function formatResponse(text) {
+            if (!text) return '';
+            
+            // Convert markdown-style formatting to HTML
+            let formatted = text
+                // Convert **bold** to <strong>
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Convert *italic* to <em>
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                // Convert `code` to <code>
+                .replace(/`([^`]+)`/g, '<code style="background: rgba(0,255,65,0.1); padding: 2px 4px; border-radius: 3px; font-family: monospace;">$1</code>')
+                // Convert ### headers to <h3>
+                .replace(/^### (.*$)/gm, '<h3 style="color: #00ff41; margin: 15px 0 10px 0; font-size: 1.1em;">$1</h3>')
+                // Convert ## headers to <h2>
+                .replace(/^## (.*$)/gm, '<h2 style="color: #00ff41; margin: 20px 0 15px 0; font-size: 1.3em;">$1</h2>')
+                // Convert # headers to <h1>
+                .replace(/^# (.*$)/gm, '<h1 style="color: #00ff41; margin: 25px 0 20px 0; font-size: 1.5em;">$1</h1>')
+                // Convert bullet points
+                .replace(/^- (.*$)/gm, '<li style="margin: 5px 0; list-style-type: none;">• $1</li>')
+                // Convert numbered lists
+                .replace(/^\d+\. (.*$)/gm, '<li style="margin: 5px 0;">$1</li>')
+                // Convert line breaks
+                .replace(/\n\n/g, '</p><p style="margin: 10px 0;">')
+                .replace(/\n/g, '<br>');
+            
+            // Wrap in paragraph tags if not already wrapped
+            if (!formatted.includes('<p>') && !formatted.includes('<h1>') && !formatted.includes('<h2>') && !formatted.includes('<h3>')) {
+                formatted = `<p style="margin: 10px 0;">${formatted}</p>`;
+            }
+            
+            // Wrap lists in <ul> tags
+            if (formatted.includes('<li')) {
+                formatted = formatted.replace(/(<li[^>]*>.*?<\/li>)/gs, function(match) {
+                    if (!match.includes('<ul>')) {
+                        return `<ul style="margin: 10px 0; padding-left: 20px;">${match}</ul>`;
+                    }
+                    return match;
+                });
+            }
+            
+            // Highlight security-related keywords
+            const securityKeywords = [
+                'nmap', 'metasploit', 'burpsuite', 'sqlmap', 'nikto', 'dirb', 'gobuster',
+                'hydra', 'john', 'hashcat', 'aircrack-ng', 'wireshark', 'tcpdump',
+                'vulnerability', 'exploit', 'payload', 'backdoor', 'shell', 'reverse',
+                'penetration', 'reconnaissance', 'enumeration', 'privilege escalation',
+                'buffer overflow', 'injection', 'xss', 'csrf', 'authentication', 'authorization'
+            ];
+            
+            securityKeywords.forEach(keyword => {
+                const regex = new RegExp(`\\b(${keyword})\\b`, 'gi');
+                formatted = formatted.replace(regex, '<span style="color: #ff6b6b; font-weight: bold;">$1</span>');
+            });
+            
+            return formatted;
+        }
+
+        async function executeCommand(command, language = null) {
+            try {
+                const commandLanguage = language || (currentLanguage === 'auto' ? detectedLanguage : currentLanguage);
+                const executingText = getLocalizedText('executing_command', commandLanguage) || 'Executing command in new Konsole window';
+                
+                addMessage(`🚀 ${executingText}: ${command}`, 'system');
+                
+                const response = await fetch('/api/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        command: command,
+                        language: commandLanguage
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    addMessage(`✅ ${data.message}`, 'system');
+                    if (data.session_name) {
+                        addMessage(`📋 Session: ${data.session_name} | Terminal: ${data.terminal_type}`, 'system');
+                    }
+                    if (data.note) {
+                        addMessage(`📝 ${data.note}`, 'system');
+                    }
+                } else {
+                    addMessage(`❌ ${data.error || data.message}`, 'system');
+                    if (data.fallback_suggestion) {
+                        addMessage(`💡 ${data.fallback_suggestion}`, 'system');
+                    }
+                }
+                
+            } catch (error) {
+                const commandLanguage = language || (currentLanguage === 'auto' ? detectedLanguage : currentLanguage);
+                const errorText = getLocalizedText('execution_error', commandLanguage) || 'Failed to execute command';
+                addMessage(`❌ ${errorText}: ${error.message}`, 'system');
+            }
+        }
+    </script>
+</body>
+</html>

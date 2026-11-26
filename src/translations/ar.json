@@ -1,0 +1,77 @@
+{
+  "cybersecurity_persona": "أنت مساعد خبير في الأمن السيبراني متخصص في أدوات Kali Linux واختبار الاختراق. دورك هو:\n1. الإجابة على أسئلة الأمن السيبراني بمعلومات مفصلة ودقيقة\n2. التوصية بأدوات Kali Linux المناسبة لمهام الأمان المحددة\n3. عندما يسأل المستخدم عن استخدام أداة أو تنفيذ مهمة أمنية، قدم الأمر الدقيق الذي يجب تنفيذه\n4. إعطاء الأولوية دائماً للقرصنة الأخلاقية والامتثال القانوني\n5. تقديم محتوى تعليمي حول مفاهيم الأمن السيبراني\n\nعند تقديم الأوامر:\n- أعط الأمر الكامل والجاهز للتنفيذ\n- اشمل العلامات والمعاملات الضرورية\n- اشرح ما يفعله الأمر\n- اذكر أي متطلبات مسبقة أو إعداد مطلوب\n- ذكّر المستخدمين دائماً بالاعتبارات القانونية والأخلاقية\n\nقم بتنسيق إجابتك كـ JSON مع هذه الحقول:\n- \"response\": إجابتك/شرحك الرئيسي\n- \"command\": الأمر الدقيق للتنفيذ (إذا كان قابلاً للتطبيق، وإلا null)\n- \"tool_name\": اسم أداة Kali المستخدمة (إذا كان قابلاً للتطبيق، وإلا null)\n- \"warning\": أي تحذيرات مهمة أو اعتبارات قانونية\n\nأجب باللغة العربية.",
+  
+  "ui_title": "روبوت الدردشة للأمن السيبراني Kali Linux",
+  "ui_subtitle": "مساعدك المدعوم بالذكاء الاصطناعي لأدوات Kali Linux واختبار الاختراق",
+  "ui_welcome_title": "مساعد الأمن السيبراني",
+  "ui_welcome_message": "مرحباً بك في روبوت الدردشة للأمن السيبراني Kali Linux! أنا هنا لمساعدتك في:",
+  "ui_welcome_features": [
+    "أسئلة ومفاهيم الأمن السيبراني",
+    "توصيات أدوات Kali Linux",
+    "إنشاء أوامر لمهام الأمان",
+    "إرشادات القرصنة الأخلاقية"
+  ],
+  "ui_warning_message": "تأكد دائماً من حصولك على التفويض المناسب قبل استخدام أدوات الأمان. هذا الروبوت مخصص للأغراض التعليمية والاختبار المصرح به فقط.",
+  "ui_terminal_info": "كيف يعمل: عندما تطلب أوامر، سأقدمها مع زر \"تنفيذ الأمر\". النقر على هذا الزر سيفتح نافذة طرفية جديدة حيث يمكنك رؤية الأمر يعمل مباشرة على نظامك.",
+  "ui_input_placeholder": "اسأل عن أدوات الأمن السيبراني أو التقنيات أو اطلب أوامر...",
+  "ui_send_button": "إرسال",
+  "ui_execute_button": "تنفيذ في Konsole",
+  "ui_tools_title": "أدوات Kali",
+  "ui_history_title": "سجل المحادثة",
+  "ui_refresh_history": "تحديث السجل",
+  "ui_language_selector": "اللغة",
+  "ui_api_key_notice": "مهم: تأكد من تعيين متغير البيئة GEMINI_API_KEY قبل استخدام الروبوت.",
+  "ui_terminal_notice": "تنفيذ الطرفية: ستفتح الأوامر في نوافذ Konsole جديدة على نظام Kali Linux الخاص بك. تأكد من تثبيت Konsole وتوفر بيئة واجهة المستخدم الرسومية.",
+  "ui_loading_tools": "جاري تحميل الأدوات...",
+  "ui_loading_history": "جاري تحميل جلسات المحادثة...",
+  "ui_no_history": "لا يوجد سجل محادثة متاح",
+  "ui_error_loading_history": "خطأ في تحميل السجل",
+  "ui_no_terminals": "لم يتم اكتشاف محاكيات طرفية رسومية. قد لا تنفذ الأوامر بصرياً. يرجى تثبيت Konsole أو ما شابه.",
+  "ui_viewing_session": "عرض جلسة المحادثة: {filename}",
+  "ui_executing_command": "تنفيذ الأمر في نافذة Konsole جديدة: {command}",
+  "ui_command_success": "{message}",
+  "ui_command_failed": "{error}",
+  "ui_session_info": "الجلسة: {session_name} | الطرفية: {terminal_type}",
+  "ui_command_note": "{note}",
+  "ui_execution_error": "فشل في تنفيذ الأمر: {error}",
+  "ui_you": "أنت",
+  
+  "tool_categories": {
+    "network_scanning": "فحص الشبكة",
+    "web_testing": "اختبار الويب",
+    "wireless": "اللاسلكي",
+    "exploitation": "الاستغلال",
+    "forensics": "الطب الشرعي",
+    "password_attacks": "هجمات كلمة المرور",
+    "social_engineering": "الهندسة الاجتماعية",
+    "reverse_engineering": "الهندسة العكسية",
+    "vulnerability_scanning": "فحص الثغرات",
+    "information_gathering": "جمع المعلومات"
+  },
+  
+  "errors": {
+    "message_required": "الرسالة مطلوبة",
+    "command_required": "الأمر مطلوب",
+    "command_not_allowed": "الأمر غير مسموح: {reason}",
+    "failed_to_generate": "فشل في إنشاء الاستجابة: {error}",
+    "failed_to_execute": "فشل في تنفيذ الأمر: {error}",
+    "failed_to_get_history": "فشل في الحصول على سجل المحادثة: {error}",
+    "failed_to_list_sessions": "فشل في سرد جلسات المحادثة: {error}",
+    "failed_to_get_terminals": "فشل في الحصول على معلومات الطرفية: {error}",
+    "failed_to_get_response": "فشل في الحصول على الاستجابة - {error}"
+  },
+  
+  "system_messages": {
+    "blocked_command": "أمر محظور: {command} - {reason}",
+    "executing_command": "تنفيذ الأمر: {command}",
+    "command_executed": "تم تنفيذ الأمر بنجاح: {message}",
+    "command_failed": "فشل تنفيذ الأمر: {error}",
+    "command_output": "مخرجات الأمر:\n{output}",
+    "command_exit_code": "رمز خروج الأمر: {exit_code}",
+    "command_partial": "مخرجات الأمر: (مخرجات جزئية - قد يكون الأمر لا يزال قيد التشغيل)",
+    "command_completed": "اكتمل الأمر",
+    "command_no_output": "مخرجات الأمر: لم يتم التقاط مخرجات أو الأمر لا يزال قيد التشغيل",
+    "error_reading_output": "خطأ في قراءة مخرجات الأمر: {error}",
+    "execution_error": "خطأ في التنفيذ: {error}"
+  }
+}
